@@ -8,20 +8,31 @@ See and hear the invisible radio world around you with an RTL-SDR Blog V4 (Lite)
 - **Satellites**: predicts passes of the Meteor-M weather satellites, records them by itself with SatDump and shows the decoded images.
 
 ## Prerequisites
-- **Windows** with **Python 3.11+** on `PATH`
+- **Windows** or **macOS** with **Python 3.11+** on `PATH`
 - **RTL-SDR Blog V4 (Lite)** dongle (optional — demo mode works without hardware)
-- **WinUSB driver** installed on `"Bulk-In, Interface (Interface 0)"` via [Zadig](https://zadig.akeo.ie/). Only one program can use the dongle at a time, so close SDR# (or any other SDR app) first.
+- **Windows driver:** WinUSB installed on `"Bulk-In, Interface (Interface 0)"` via [Zadig](https://zadig.akeo.ie/). Only one program can use the dongle at a time, so close SDR# (or any other SDR app) first.
+- **macOS driver:** install `librtlsdr` via Homebrew (`brew install librtlsdr`). Note that the bundled `bin/*.exe` tools (used for `rtl_adsb.exe` and Windows SatDump) are Windows binaries; Radio and demo mode work on macOS.
 
 ## Run
 
 ### Quick start (recommended)
-`run.ps1` creates `.venv`, installs `requirements.txt` on first run, starts the server, and opens your browser:
+The run script creates `.venv`, installs `requirements.txt` on first run, starts the server, and opens your browser:
 
+**Windows (PowerShell):**
 ```powershell
 .\run.ps1              # real dongle (falls back to simulator if unavailable)
 .\run.ps1 -Demo        # simulator only (no hardware needed)
 .\run.ps1 -Port 8080   # custom port (default: 8073)
 ```
+
+**macOS:**
+```bash
+chmod +x run.sh        # first time only
+./run.sh               # real dongle (falls back to simulator if unavailable)
+./run.sh --demo        # simulator only (no hardware needed)
+./run.sh --port 8080   # custom port (default: 8073)
+```
+(`run.sh` automatically skips `nvidia-cublas-cu12` on macOS since CUDA isn't available there.)
 
 ### Manual setup
 ```powershell
