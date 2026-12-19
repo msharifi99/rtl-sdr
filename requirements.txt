@@ -1,0 +1,8 @@
+numpy==2.5.5
+scipy==1.18.1
+pyrtlsdr==0.5.2
+aiohttp==3.14.5
+pyModeS==3.7.0
+faster-whisper==1.2.1
+nvidia-cublas-cu12==12.9.2.10
+sgp4==2.27
